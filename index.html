@@ -8,11 +8,11 @@
 <style>
   /* --- Базовые настройки --- */
   :root{
-    --primary:#1a7f6b;       /* Глубокий бирюзовый (доверие) */
+    --primary:#1a7f6b;
     --primary-dark:#126355;
-    --accent:#f39c12;        /* Теплый оранжевый (внимание) */
-    --bg:#faf8f5;            /* Мягкий кремовый фон */
-    --text:#2c3e50;          /* Темно-серый, не черный */
+    --accent:#f39c12;
+    --bg:#faf8f5;
+    --text:#2c3e50;
     --muted:#64748b;
     --white:#ffffff;
     --radius:16px;
@@ -42,8 +42,6 @@
     border:2px solid var(--primary);box-shadow:none;
   }
   .btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
-  .btn-white{background:#fff;color:var(--primary);box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-  .btn-white:hover{background:#f0f0f0;color:var(--primary-dark)}
 
   /* --- Шапка сайта --- */
   header{
@@ -55,42 +53,44 @@
   .header-inner{
     display:flex;flex-wrap:wrap;gap:16px;
     align-items:center;justify-content:space-between;
-    padding:16px 0;
+    padding:12px 0;
   }
-  .logo{font-weight:800;font-size:1.3rem;color:var(--primary)}
-  .logo span{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:-2px}
+  .logo-container{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .logo-img{height:56px;width:auto;border-radius:50%;object-fit:cover;}
+  .logo-text{font-weight:800;font-size:1.2rem;color:var(--primary);line-height:1.2;}
+  .logo-text span{display:block;font-weight:400;font-size:.8rem;color:var(--muted);}
+  
   .header-phone{font-weight:700;color:var(--text);text-decoration:none;font-size:1.1rem;display:flex;align-items:center;gap:8px}
   .header-phone:hover{color:var(--primary)}
 
-  /* --- Главный экран --- */
+  /* --- Главный экран с фоновым фото --- */
   .hero{
-    padding:80px 0 100px;
-    background:linear-gradient(135deg, #e0f2f1 0%, #faf8f5 100%);
-    position:relative;overflow:hidden;
-  }
-  .hero::before{
-    content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;
-    background:radial-gradient(circle, rgba(26,127,107,0.1) 0%, transparent 70%);
-    border-radius:50%;
+    padding:100px 0;
+    position:relative;
+    background-color:var(--primary-dark);
+    background-image: linear-gradient(rgba(18, 99, 85, 0.85), rgba(18, 99, 85, 0.85)), url('photo_2026-12-06_16-31-29.jpg');
+    background-size:cover;
+    background-position:center;
+    color:#fff;
   }
   .hero-content{display:flex;flex-wrap:wrap;align-items:center;gap:40px}
   .hero-text{flex:1;min-width:300px;position:relative;z-index:1}
-  .hero h1{font-size:2.6rem;line-height:1.2;margin-bottom:20px;color:var(--primary-dark);letter-spacing:-0.5px}
-  .hero p{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:32px}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+  .hero h1{font-size:2.8rem;line-height:1.2;margin-bottom:20px;color:#fff;letter-spacing:-0.5px}
+  .hero p{font-size:1.2rem;color:#e2e8f0;max-width:540px;margin-bottom:32px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;}
   
-  /* Карточка "преимущество" */
   .hero-card{
-    flex:1;min-width:280px;background:#fff;border-radius:var(--radius);
+    flex:1;min-width:280px;background:rgba(255,255,255,0.95);border-radius:var(--radius);
     padding:32px;box-shadow:var(--shadow);position:relative;z-index:1;
-    border-top:4px solid var(--accent);
+    border-top:4px solid var(--accent);color:var(--text);
+    backdrop-filter: blur(5px);
   }
   .hero-card h3{font-size:1.2rem;margin-bottom:12px;color:var(--primary-dark)}
-  .hero-card p{font-size:.95rem;margin-bottom:20px}
+  .hero-card p{font-size:.95rem;margin-bottom:20px;color:var(--text)}
   .hero-card ul{list-style:none;padding:0}
   .hero-card ul li{
     display:flex;align-items:flex-start;gap:12px;
-    margin-bottom:12px;font-size:.95rem;font-weight:500;
+    margin-bottom:12px;font-size:.95rem;font-weight:500;color:var(--text);
   }
   .hero-card ul li::before{content:"✓";color:var(--accent);font-weight:900;font-size:1.1rem}
 
@@ -116,25 +116,35 @@
   .card h3{font-size:1.2rem;color:var(--primary-dark);margin-bottom:12px}
   .card p{font-size:.95rem;color:var(--muted);margin-bottom:20px;flex-grow:1}
 
-  /* --- Обо мне --- */
+  /* --- Обо мне с фото --- */
   .about{background:var(--white)}
   .about-inner{display:flex;flex-wrap:wrap;gap:50px;align-items:center}
-  .avatar-wrapper{
-    flex-shrink:0;width:220px;height:220px;border-radius:50%;
-    background:linear-gradient(135deg,#e0f2f1,#b2dfdb);
-    display:flex;align-items:center;justify-content:center;
-    font-size:5rem;color:var(--primary);font-weight:800;
-    box-shadow:0 20px 40px rgba(26,127,107,0.15);border:8px solid #fff;
-    position:relative;
-  }
-  .avatar-wrapper::after{
-    content:"Логопед";position:absolute;bottom:0;right:0;
-    background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;
-    padding:6px 16px;border-radius:20px;box-shadow:0 4px 10px rgba(243,156,18,0.3);
+  .about-photo{
+    flex-shrink:0; width:300px; height:380px; border-radius:24px;
+    object-fit:cover; box-shadow:var(--shadow);
+    border:8px solid #fff; position:relative;
   }
   .about-text{flex:1;min-width:300px}
+  .about-text h2{font-size:1.8rem;color:var(--primary-dark);margin-bottom:20px}
   .about-text p{margin-bottom:16px;font-size:1.05rem;color:var(--text)}
   .about-text strong{color:var(--primary-dark)}
+
+  /* --- Галерея кабинета --- */
+  .gallery{background:var(--bg)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .gallery-item{
+    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    position:relative; aspect-ratio: 4/3; cursor:pointer;
+  }
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;transition:transform .5s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.05)}
+  .gallery-caption{
+    position:absolute;bottom:0;left:0;right:0;padding:20px;
+    background:linear-gradient(transparent, rgba(0,0,0,0.8));
+    color:#fff;font-weight:600;font-size:1.1rem;
+  }
 
   /* --- Услуги и цены --- */
   .price-card{display:flex;flex-direction:column;height:100%}
@@ -147,11 +157,6 @@
 
   /* --- Форма записи --- */
   .contact{background:var(--primary-dark);color:#fff;position:relative;overflow:hidden}
-  .contact::before{
-    content:"";position:absolute;bottom:-50px;left:-50px;width:300px;height:300px;
-    background:radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
-    border-radius:50%;
-  }
   .contact-content{display:flex;flex-wrap:wrap;gap:50px;align-items:center;position:relative;z-index:1}
   .contact-info{flex:1;min-width:300px}
   .contact-info h2{color:#fff;font-size:2rem;margin-bottom:20px;text-align:left}
@@ -189,13 +194,16 @@
 
   /* --- Мобильная адаптация --- */
   @media(max-width:768px){
-    .hero{padding:50px 0 60px}
+    .hero{padding:60px 0}
     .hero h1{font-size:2rem}
     .contact-info h2{text-align:center}
     .phone-large{text-align:center}
     .contact-note{justify-content:center}
     .form-wrapper{padding:30px 20px}
     .section-title h2{font-size:1.6rem}
+    .about-photo{width:100%;height:auto;aspect-ratio:4/5}
+    .header-phone{display:none;} 
+    .logo-text{font-size: 1rem;}
   }
 </style>
 </head>
@@ -203,7 +211,11 @@
 
 <header>
   <div class="container header-inner">
-    <div class="logo">Ирина<span>логопед · Домодедово</span></div>
+    <a href="#" class="logo-container">
+      <!-- Логотип -->
+      <img src="UnJ5S3YktscnEDVGdliqJyyDJS3lzdV_IFNAV_kjTaofjf6daI-ciB-8U-FYRGFuA8nS3zevWojWRbF9zNb7yY5N.jpg" alt="Логотип" class="logo-img">
+      <div class="logo-text">Ирина<span>логопед · Домодедово</span></div>
+    </a>
     <div style="display:flex;align-items:center;gap:20px">
       <a href="tel:+79104369551" class="header-phone">
         <span style="font-size:1.2rem">📞</span> 8 910 436-95-51
@@ -213,7 +225,7 @@
   </div>
 </header>
 
-<!-- Главный экран -->
+<!-- Главный экран (Фоновое фото кабинета) -->
 <section class="hero">
   <div class="container hero-content">
     <div class="hero-text">
@@ -221,7 +233,7 @@
       <p>Занятия с детьми в Домодедово и онлайн. Постановка звуков, развитие речи, подготовка к школе — в спокойном темпе и с уважением к ребёнку.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn">Записаться на занятие</a>
-        <a href="tel:+79104369551" class="btn btn-outline">Позвонить</a>
+        <a href="tel:+79104369551" class="btn btn-outline" style="color:#fff;border-color:#fff;">Позвонить</a>
       </div>
     </div>
     
@@ -269,16 +281,41 @@
   </div>
 </section>
 
-<!-- Обо мне -->
+<!-- Обо мне (С вашим фото) -->
 <section class="about">
   <div class="container">
     <div class="about-inner">
-      <div class="avatar-wrapper">И</div>
+      <!-- Ваше фото -->
+      <img src="e8e00518-7e3e-4fda-94e0-fe4d7fdcee9e.jpg" alt="Ирина, логопед" class="about-photo">
       <div class="about-text">
-        <h2 style="font-size:1.8rem;color:var(--primary-dark);margin-bottom:20px">Здравствуйте, меня зовут Ирина</h2>
+        <h2>Здравствуйте, меня зовут Ирина</h2>
         <p>Я логопед и работаю с детьми в Домодедово — очно и онлайн. <strong>Помогаю детям преодолеть речевые трудности</strong> и подготовиться к школе.</p>
         <p>На занятиях главное для меня — чтобы ребёнку было не страшно и интересно. Мы играем, постепенно осваиваем звуки и закрепляем результат, а родители получают понятные рекомендации для занятий дома.</p>
         <p>Если не уверены, нужен ли логопед вашему ребёнку — позвоните, я подскажу, с чего начать.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Галерея кабинета -->
+<section class="gallery">
+  <div class="container">
+    <div class="section-title">
+      <h2>Мой кабинет</h2>
+      <p>Светлое, безопасное и оборудованное пространство для занятий</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="photo_2026-12-06_16-31-32.jpg" alt="Игровые пособия на занятии">
+        <div class="gallery-caption">Развивающие игры и пособия</div>
+      </div>
+      <div class="gallery-item">
+        <img src="photo_2026-12-06_16-31-20.jpg" alt="Зона релаксации и развития">
+        <div class="gallery-caption">Сенсорные коврики и мебель</div>
+      </div>
+      <div class="gallery-item">
+        <img src="photo_2026-12-06_16-31-29.jpg" alt="Общий вид кабинета логопеда">
+        <div class="gallery-caption">Просторный и светлый кабинет</div>
       </div>
     </div>
   </div>
